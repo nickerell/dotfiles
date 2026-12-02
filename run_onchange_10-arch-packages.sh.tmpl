@@ -3,10 +3,10 @@
 # arch-packages.yaml hash: {{ include ".chezmoidata/arch-packages.yaml" | sha256sum }}
 
 {{ range .packages.nonaur -}}
-sudo pacman -S --needed {{ . | quote }}
+sudo pacman -S --needed --removemake --noconfirm -q {{ . | quote }}
 {{ end -}}
 {{ range .packages.aur -}}
-yay -S --needed {{ . | quote }}
+yay -S --needed --removemake --noconfirm -q {{ . | quote }}
 {{ end -}}
 
 {{ end -}}
