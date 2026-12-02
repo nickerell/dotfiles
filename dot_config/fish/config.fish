@@ -8,3 +8,8 @@ fish_add_path "/usr/local/bin"
 
 set -x HOMEBREW_NO_ANALYTICS 1
 set -x EDITOR "nvim"
+
+function sops-secret
+    set -l regex '^(data|stringData)$'
+    sops --in-place --encrypt --encrypted-regex $regex $argv
+end

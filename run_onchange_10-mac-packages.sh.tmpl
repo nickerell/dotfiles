@@ -11,9 +11,19 @@ cask {{ . | quote }}
 {{ end -}}
 EOF
 
+{{ $tailscaleStatus := output "sh" "-c" "sudo brew services list 2>/dev/null | grep tailscale | awk '{print $2}' | sed 's/^$/stopped/'" | trim }}
+
+{{- if eq $tailscaleStatus "started" }}
+echo "Tailscale already running; skipping."
+{{- else }}
+echo "Starting Tailscale as root for system-level access..."
+sudo brew services start tailscale
+{{- end }}
+
 {{ range .packages.services -}}
-# Some services like tailscale need to run as root. So will need to distinguish those in the datas somehows.
+{{- if ne . "tailscale" }}
 brew services start {{ . | quote }}
+{{ end -}}
 {{ end -}}
 
 {{ end -}}
