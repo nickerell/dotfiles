@@ -7,9 +7,11 @@ packages:
     - 'neovim'
     - 'tailscale'
     - 'kubectl'
-    - 'kubie'
     - 'k9s'
+    - 'sops'
+    - 'age'
   aur:
+    - 'pi'
     - 'maplemono-nf-unhinted'
     - 'proton-pass-cli-bin'
     - 'brave-bin'

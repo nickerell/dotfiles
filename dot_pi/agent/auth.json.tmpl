@@ -1,0 +1,11 @@
+{{- if lookPath "pass-cli" -}}
+{{- $openRouterKey := protonPass "pass://Mp-PuPsRTXvRQeT7txzJhm97VVWJV0pNkw36CSw-iQYszCfTn8Mgemq9IOmoPPntUWSxU133AfIAwDUM1G_AIw==/tmNcBtPPMkxvtVsbX_ymZW1rbg57CsZeScwdLrTcrIJ08HK0pa-KDEV3fNWiSjKvbSoAO0WL7vG2RBfBfZpJlg==/API Key" | trim -}}
+{
+  "openrouter": {
+    "type": "api_key",
+    {{ printf "\"key\": \"%s\"" $openRouterKey -}}
+  }
+}
+{{- else -}}
+  chezmoi: pass-cli not yet installed, run again to set after pass-cli login
+{{- end }}
